@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { PHOTOS } from '@/lib/images';
 
 const STEPS = [
   {
@@ -51,7 +52,12 @@ export default function HowToUse() {
         </div>
       </section>
       <section className="section" style={{ paddingTop: 0 }}>
-        <div className="two-col">
+        <div className="two-col" style={{ alignItems: 'start' }}>
+          <figure className="photo-frame" style={{ margin: 0 }}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={PHOTOS['testing']} alt="Testing blood sugar at home with a VivaChek Ino meter" />
+            <figcaption>Real photo — testing with a VivaChek Ino meter, strips and lancing device. Photo: official VivaChek UK distributor.</figcaption>
+          </figure>
           <div>
             <h2>Good habits for accurate results</h2>
             <ul className="check-list">
@@ -62,9 +68,7 @@ export default function HowToUse() {
               <li>Test at the times your doctor or nurse advises.</li>
               <li>Keep a record of your results to show at appointments.</li>
             </ul>
-          </div>
-          <div>
-            <div className="callout">
+            <div className="callout" style={{ marginTop: 20 }}>
               <strong>Important:</strong> A glucose meter helps you monitor
               your blood sugar — it does not diagnose or treat diabetes. If
               your readings are often very high or very low, or you feel

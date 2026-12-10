@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import MeterArt from '@/components/MeterArt';
 import ProductCard from '@/components/ProductCard';
 import AddToCart from './AddToCart';
+import { PHOTOS } from '@/lib/images';
 import { PRODUCTS, productById, fmt } from '@/lib/data';
 
 export function generateStaticParams() {
@@ -15,6 +16,8 @@ export default async function ProductPage({ params }: { params: Promise<{ id: st
   if (!product) notFound();
   const related = PRODUCTS.filter((p) => p.id !== product.id && p.category === product.category).slice(0, 3);
   const others = related.length > 0 ? related : PRODUCTS.filter((p) => p.id !== product.id).slice(0, 3);
+  const photo = product.photo ? PHOTOS[product.photo] : null;
+  const boxPhoto = product.boxPhoto ? PHOTOS[product.boxPhoto] : null;
 
   return (
     <div className="wrap">
@@ -22,9 +25,20 @@ export default async function ProductPage({ params }: { params: Promise<{ id: st
         <div>
           <div className="detail-art">
             <div className="art-wrap">
-              <MeterArt accent={product.accent} big label={product.category === 'Test strips' ? '50' : '5.8'} unit={product.category === 'Test strips' ? 'strips' : 'mmol/L'} />
+              {photo ? (
+                <>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={photo} alt={`Real photo — ${product.name}`} className="detail-photo" />
+                </>
+              ) : (
+                <MeterArt accent={product.accent} big label={product.category === 'Test strips' ? '50' : '5.8'} unit={product.category === 'Test strips' ? 'strips' : 'mmol/L'} />
+              )}
             </div>
-            <p className="note">Illustration of a glucose meter — not a product photo.</p>
+            <p className="note">
+              {photo
+                ? 'Real product photo — from the official VivaChek UK distributor.'
+                : 'Illustration of a glucose meter — not a product photo.'}
+            </p>
           </div>
         </div>
         <div className="detail-info">
@@ -52,6 +66,13 @@ export default async function ProductPage({ params }: { params: Promise<{ id: st
             ))}
           </ul>
           <h3>What&apos;s in the box</h3>
+          {boxPhoto && (
+            <figure className="box-photo">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={boxPhoto} alt={`Real photo — ${product.name} retail box`} />
+              <figcaption>Real photo — the retail box. Photo: official VivaChek UK distributor.</figcaption>
+            </figure>
+          )}
           <ul className="detail-list">
             {product.inBox.map((f) => (
               <li key={f}>{f}</li>

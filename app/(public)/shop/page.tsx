@@ -1,7 +1,9 @@
 'use client';
 
 import { useState } from 'react';
+import Link from 'next/link';
 import ProductCard from '@/components/ProductCard';
+import CompareTable from '@/components/CompareTable';
 import { PRODUCTS } from '@/lib/data';
 
 const CATS = ['All', 'Meters', 'Test strips', 'Lancets', 'Kits'] as const;
@@ -33,6 +35,47 @@ export default function ShopPage() {
         ))}
       </div>
       {list.length === 0 && <p className="muted">No products in this category yet.</p>}
+
+      <section className="section" style={{ paddingTop: 0 }}>
+        <p className="eyebrow">Compare</p>
+        <h2>Which meter is right for you?</h2>
+        <p className="lede">
+          All four meters test in seconds and need no coding. The difference is
+          memory, strips in the box, Bluetooth and voice guidance.
+        </p>
+        <CompareTable />
+      </section>
+
+      <section className="section" style={{ paddingTop: 0 }}>
+        <p className="eyebrow">What&apos;s in the box</p>
+        <h2>Everything included, item by item</h2>
+        <p className="lede">
+          Every starter kit comes ready to test — meter, strips, lancets and
+          lancing device. Full details are on each product page.
+        </p>
+        <div className="box-grid">
+          {PRODUCTS.map((p) => (
+            <div className="card box-card" key={p.id}>
+              <h3>
+                <Link href={`/shop/${p.id}`}>{p.short}</Link>
+              </h3>
+              <ul className="check-list">
+                {p.inBox.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="section" style={{ paddingTop: 0, paddingBottom: 56 }}>
+        <div className="callout">
+          <strong>Delivery &amp; payment:</strong> we deliver anywhere in
+          Ghana. Pay with MTN Mobile Money, Telecel Cash, card or cash on
+          delivery. <Link href="/delivery">See delivery &amp; payment →</Link>
+        </div>
+      </section>
     </div>
   );
 }

@@ -25,6 +25,8 @@ export type Product = {
   howTo: string[];
   faqs: { q: string; a: string }[];
   accent: string; // art colour for the meter illustration
+  photo?: 'ino-meter'; // key into lib/images PHOTOS (real distributor photo)
+  boxPhoto?: 'ino-box';
   source: string;
 };
 
@@ -78,6 +80,8 @@ export const PRODUCTS: Product[] = [
       },
     ],
     accent: '#6EB92B',
+    photo: 'ino-meter',
+    boxPhoto: 'ino-box',
     source: 'Sample price GH₵250 — Ololo Express, Accra (Dec 2026)',
   },
   {
@@ -288,6 +292,134 @@ export const PRODUCTS: Product[] = [
 export const productById = (id: string) => PRODUCTS.find((p) => p.id === id);
 
 export const fmt = (n: number) => `GH₵${n.toLocaleString('en-GH')}`;
+
+// ---------------------------------------------------------------------------
+// Diabetes care tips (sample blog). General information only — not medical
+// advice. Every post ends with the same reminder: follow your doctor's or
+// nurse's guidance, and speak to a health professional if you feel unwell.
+// ---------------------------------------------------------------------------
+
+export type TipPost = {
+  slug: string;
+  title: string;
+  excerpt: string;
+  date: string;
+  readMinutes: number;
+  sections: { heading: string; body: string[] }[];
+};
+
+export const TIP_POSTS: TipPost[] = [
+  {
+    slug: 'habits-that-make-home-testing-easier',
+    title: '5 habits that make home testing easier',
+    excerpt:
+      'Testing works best when it becomes a small routine, not a chore. Five simple habits that keep your readings accurate and your mornings calm.',
+    date: '2026-12-10',
+    readMinutes: 3,
+    sections: [
+      {
+        heading: '1. Test at the same times each day',
+        body: [
+          'Pick the times your doctor or nurse suggested — often before breakfast and before bed — and keep them steady. Readings taken at the same time each day are easier to compare, and you will spot patterns much faster than with random checks.',
+        ],
+      },
+      {
+        heading: '2. Wash and dry your hands first',
+        body: [
+          'Food, juice or lotion on your fingers can change the reading. Wash with soap and warm water, then dry completely before you test. Warm water also helps blood flow to your fingertips.',
+        ],
+      },
+      {
+        heading: '3. Always use a fresh lancet',
+        body: [
+          'A new lancet is sharper, so the prick hurts less. Reusing a lancet is painful and risks infection. Use the side of your fingertip, not the pad — it hurts less there.',
+        ],
+      },
+      {
+        heading: '4. Write every result down',
+        body: [
+          'Note the time, the reading and what you were doing — before or after a meal, after a walk, when you felt unwell. VivaChek Ino meters store 900 results, but a written note with context is what your doctor really wants to see.',
+        ],
+      },
+      {
+        heading: '5. Keep your kit in one place',
+        body: [
+          'Meter, strips, lancets and lancing device together in one pouch, at home and in your bag. When everything is in one place, testing takes less than a minute — and you are far more likely to actually do it.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'how-to-store-test-strips',
+    title: 'How to store test strips so they stay accurate',
+    excerpt:
+      'Test strips are the part of the kit that goes wrong most often — usually because of how they were stored. Here is how to keep them working properly.',
+    date: '2026-12-10',
+    readMinutes: 3,
+    sections: [
+      {
+        heading: 'Keep them cool and dry',
+        body: [
+          'Store strips in a cool, dry place, in their original container, away from heat, sunlight and moisture. A bathroom cabinet that steams up after showers is not a good spot — a bedroom drawer is better.',
+        ],
+      },
+      {
+        heading: 'Close the container straight away',
+        body: [
+          'Take out one strip, close the lid immediately, then test. Leaving the container open lets in humid air, and damp strips give wrong readings.',
+        ],
+      },
+      {
+        heading: 'Check the expiry date',
+        body: [
+          'Check the expiry date before you open a new pack, and again before each test if the pack has been open a while. Out-of-date strips can read wrong. Throw them away and open a fresh pack.',
+        ],
+      },
+      {
+        heading: 'Never freeze them, never share them',
+        body: [
+          'Do not store strips in a fridge or freezer, and do not use strips made for a different meter. Ino strips work with Ino meters only — other brands will not work, and the meter will not give a correct result.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'testing-before-and-after-meals',
+    title: 'Testing before and after meals: what to write down',
+    excerpt:
+      'A reading on its own tells you little. A reading with a note — what you ate, when, how you felt — tells you and your doctor a story.',
+    date: '2026-12-10',
+    readMinutes: 3,
+    sections: [
+      {
+        heading: 'Why before and after matters',
+        body: [
+          'Testing before a meal and again about two hours after shows how your body handled that meal. One pair of readings is not a verdict — a few days of pairs starts to show a pattern.',
+        ],
+      },
+      {
+        heading: 'What to write down each time',
+        body: [
+          'The time, the reading, and whether it was before or after food. Add a short note: what you ate, any exercise, and how you felt. Keep it simple — a small notebook or the notes app on your phone is enough.',
+        ],
+      },
+      {
+        heading: 'Look for patterns, not single numbers',
+        body: [
+          'One high reading after a big meal is normal. The same high reading every morning, or after the same food, is a pattern worth showing your doctor or nurse. That is the whole point of testing at home.',
+        ],
+      },
+      {
+        heading: 'Take your notes to appointments',
+        body: [
+          'Bring your meter and your notes to every appointment. Your doctor can see the pattern and adjust your plan — that is much more useful than a single reading taken in the clinic.',
+        ],
+      },
+    ],
+  },
+];
+
+export const tipBySlug = (slug: string) => TIP_POSTS.find((t) => t.slug === slug);
 
 export type Order = {
   id: string;

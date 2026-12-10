@@ -24,12 +24,15 @@ export default function SiteFooter() {
         <div className="footer-col">
           <h3>Help</h3>
           <Link href="/how-to-use">How to test</Link>
+          <Link href="/tips">Care tips</Link>
+          <Link href="/faq">FAQ</Link>
           <Link href="/about">About VivaChek</Link>
           <Link href="/about">Warranty &amp; returns</Link>
           <Link href="/contact">Contact us</Link>
         </div>
         <div className="footer-col">
           <h3>Delivery &amp; payment</h3>
+          <Link href="/delivery">Delivery &amp; payment info</Link>
           <span>Nationwide delivery across Ghana</span>
           <span>MTN Mobile Money &amp; Telecel Cash</span>
           <span>Card &amp; cash on delivery</span>

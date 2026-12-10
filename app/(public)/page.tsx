@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import MeterArt from '@/components/MeterArt';
 import ProductCard from '@/components/ProductCard';
+import { PHOTOS } from '@/lib/images';
 import { PRODUCTS } from '@/lib/data';
 
 export default function Home() {
@@ -91,7 +92,47 @@ export default function Home() {
           <div style={{ marginTop: 24 }}>
             <Link href="/shop" className="btn btn-outline">
               View all products →
+            </Link>{' '}
+            <Link href="/shop" className="btn btn-outline">
+              Compare meters →
             </Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="section" style={{ background: '#fff', borderTop: '1px solid var(--line)', borderBottom: '1px solid var(--line)' }}>
+        <div className="wrap">
+          <div className="two-col" style={{ alignItems: 'center' }}>
+            <div>
+              <p className="eyebrow">Why test at home</p>
+              <h2>Know your numbers, day by day</h2>
+              <p className="muted">
+                A clinic visit gives one reading. Testing at home shows the
+                pattern — how food, exercise and medicine move your blood
+                sugar through the day.
+              </p>
+              <ul className="check-list">
+                <li>See how meals affect your readings</li>
+                <li>Spot highs and lows before they become a problem</li>
+                <li>Take real notes to your doctor, not guesses</li>
+                <li>Test at home, at work or on the go — in 5 seconds</li>
+              </ul>
+              <p className="small muted" style={{ marginTop: 16 }}>
+                General information only — not medical advice. Always follow
+                your doctor&apos;s or nurse&apos;s guidance on when and how
+                often to test.
+              </p>
+              <div style={{ marginTop: 20 }}>
+                <Link href="/tips" className="btn btn-primary">
+                  Read our care tips →
+                </Link>
+              </div>
+            </div>
+            <figure className="photo-frame">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={PHOTOS['testing']} alt="Testing blood sugar at home with a VivaChek Ino meter" />
+              <figcaption>Real photo — testing with a VivaChek Ino meter. Photo: official VivaChek UK distributor.</figcaption>
+            </figure>
           </div>
         </div>
       </section>
@@ -176,6 +217,11 @@ export default function Home() {
                     This demo checkout takes no real payment.
                   </p>
                 </details>
+              </div>
+              <div style={{ marginTop: 16 }}>
+                <Link href="/faq" className="enquire-link">
+                  See all questions →
+                </Link>
               </div>
             </div>
           </div>
