@@ -106,28 +106,37 @@ export default function AdminPage() {
   return (
     <div className="admin-shell">
       <nav className="admin-rail" aria-label="Admin menu">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={LOGO_DATA_URI} alt="VivaChek" />
+        <div className="rail-brand">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={LOGO_DATA_URI} alt="VivaChek" />
+          <span className="rail-word">
+            <span className="rail-word-name">VivaChek</span>
+            <span className="rail-word-sub">Ghana · Store admin</span>
+          </span>
+        </div>
         {TABS.map((t) => (
           <a
             key={t.id}
             href="#"
             title={t.label}
-            className={tab === t.id ? 'on' : ''}
+            className={`rail-item${tab === t.id ? ' on' : ''}`}
             onClick={(e) => {
               e.preventDefault();
               setTab(t.id);
             }}
           >
             {t.icon}
+            <span className="rail-label">{t.label}</span>
           </a>
         ))}
-        <a href="/" title="View live site" style={{ marginTop: 'auto' }}>
+        <a href="/" title="View live site" className="rail-item" style={{ marginTop: 'auto' }}>
           ↗
+          <span className="rail-label">View live site</span>
         </a>
         <a
           href="#"
           title="Sign out"
+          className="rail-item"
           onClick={(e) => {
             e.preventDefault();
             localStorage.removeItem(SESSION_KEY);
@@ -135,7 +144,9 @@ export default function AdminPage() {
           }}
         >
           ⎋
+          <span className="rail-label">Sign out</span>
         </a>
+        <div className="rail-foot">Demo admin · Sample data</div>
       </nav>
       <div className="admin-main">
         <div className="admin-head">
