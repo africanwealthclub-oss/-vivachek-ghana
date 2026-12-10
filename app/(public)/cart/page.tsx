@@ -36,7 +36,8 @@ export default function CartPage() {
         <p>Review your items, then check out. Demo checkout — no real payment.</p>
       </div>
       <div style={{ padding: '24px 0 56px' }}>
-        <table className="cart-table">
+        <div className="cart-wrap">
+          <table className="cart-table">
           <thead>
             <tr>
               <th>Product</th>
@@ -72,6 +73,7 @@ export default function CartPage() {
             ))}
           </tbody>
         </table>
+        </div>
         <div className="cart-summary">
           <div className="row">
             <span>Subtotal</span>

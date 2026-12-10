@@ -10,14 +10,18 @@ const DEMO_EMAIL = 'demo@vivachek.demo';
 const DEMO_PASS = 'vivachek-demo';
 const SESSION_KEY = 'vc-admin-session';
 
-type Tab = 'overview' | 'orders' | 'products' | 'enquiries';
+type Tab = 'overview' | 'orders' | 'products' | 'enquiries' | 'settings';
 
 const TABS: { id: Tab; label: string; icon: string }[] = [
   { id: 'overview', label: 'Overview', icon: '▦' },
   { id: 'orders', label: 'Orders', icon: '▤' },
   { id: 'products', label: 'Products', icon: '▧' },
   { id: 'enquiries', label: 'Enquiries', icon: '✉' },
+  { id: 'settings', label: 'Settings', icon: '⚙' },
 ];
+
+// Mobile bottom tabs: the most-used sections + More for the rest.
+const MOBILE_TABS: Tab[] = ['overview', 'orders', 'products', 'enquiries'];
 
 const pillClass = (s: string) =>
   s === 'New' ? 'pill pill-new' : s === 'Processing' ? 'pill pill-processing' : 'pill pill-delivered';
@@ -29,6 +33,7 @@ export default function AdminPage() {
   const [pass, setPass] = useState(DEMO_PASS);
   const [err, setErr] = useState('');
   const [tab, setTab] = useState<Tab>('overview');
+  const [moreOpen, setMoreOpen] = useState(false);
   const [orders, setOrders] = useState<Order[]>([]);
   const [enquiries, setEnquiries] = useState<Enquiry[]>([]);
   const [stock, setStock] = useState<Record<string, number>>({});
@@ -155,6 +160,7 @@ export default function AdminPage() {
             {tab === 'orders' && 'Orders'}
             {tab === 'products' && 'Products & inventory'}
             {tab === 'enquiries' && 'Customer enquiries'}
+            {tab === 'settings' && 'Settings'}
           </h1>
           <span className="muted small">Demo admin — sample data, saved in this browser</span>
         </div>
@@ -181,30 +187,32 @@ export default function AdminPage() {
             </div>
             <div className="admin-card">
               <h2>Latest orders</h2>
-              <table className="admin-table">
-                <thead>
-                  <tr>
-                    <th>Order</th>
-                    <th>Customer</th>
-                    <th>City</th>
-                    <th>Total</th>
-                    <th>Status</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {orders.slice(0, 5).map((o) => (
-                    <tr key={o.id}>
-                      <td>{o.id}</td>
-                      <td>{o.customer}</td>
-                      <td>{o.city}</td>
-                      <td>{fmt(o.total)}</td>
-                      <td>
-                        <span className={pillClass(o.status)}>{o.status}</span>
-                      </td>
+              <div className="admin-table-wrap">
+                <table className="admin-table">
+                  <thead>
+                    <tr>
+                      <th>Order</th>
+                      <th>Customer</th>
+                      <th>City</th>
+                      <th>Total</th>
+                      <th>Status</th>
                     </tr>
-                  ))}
-                </tbody>
-              </table>
+                  </thead>
+                  <tbody>
+                    {orders.slice(0, 5).map((o) => (
+                      <tr key={o.id}>
+                        <td>{o.id}</td>
+                        <td>{o.customer}</td>
+                        <td>{o.city}</td>
+                        <td>{fmt(o.total)}</td>
+                        <td>
+                          <span className={pillClass(o.status)}>{o.status}</span>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
             </div>
             <div className="admin-card">
               <h2>Low stock</h2>
@@ -226,78 +234,82 @@ export default function AdminPage() {
         {tab === 'orders' && (
           <div className="admin-card">
             <h2>All orders</h2>
-            <table className="admin-table">
-              <thead>
-                <tr>
-                  <th>Order</th>
-                  <th>Customer</th>
-                  <th>Phone</th>
-                  <th>City</th>
-                  <th>Items</th>
-                  <th>Total</th>
-                  <th>Payment</th>
-                  <th>Status</th>
-                </tr>
-              </thead>
-              <tbody>
-                {orders.map((o) => (
-                  <tr key={o.id}>
-                    <td>{o.id}</td>
-                    <td>{o.customer}</td>
-                    <td>{o.phone}</td>
-                    <td>{o.city}</td>
-                    <td>{o.items.map((i) => `${i.name} × ${i.qty}`).join('; ')}</td>
-                    <td>{fmt(o.total)}</td>
-                    <td>{o.payment}</td>
-                    <td>
-                      <select
-                        value={o.status}
-                        onChange={(e) => setStatus(o.id, e.target.value as Order['status'])}
-                        style={{ padding: '6px 8px', borderRadius: 6, border: '1px solid var(--line)' }}
-                      >
-                        <option>New</option>
-                        <option>Processing</option>
-                        <option>Delivered</option>
-                      </select>
-                    </td>
+            <div className="admin-table-wrap">
+              <table className="admin-table">
+                <thead>
+                  <tr>
+                    <th>Order</th>
+                    <th>Customer</th>
+                    <th className="hide-sm">Phone</th>
+                    <th>City</th>
+                    <th>Items</th>
+                    <th>Total</th>
+                    <th className="hide-sm">Payment</th>
+                    <th>Status</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody>
+                  {orders.map((o) => (
+                    <tr key={o.id}>
+                      <td>{o.id}</td>
+                      <td>{o.customer}</td>
+                      <td className="hide-sm">{o.phone}</td>
+                      <td>{o.city}</td>
+                      <td>{o.items.map((i) => `${i.name} × ${i.qty}`).join('; ')}</td>
+                      <td>{fmt(o.total)}</td>
+                      <td className="hide-sm">{o.payment}</td>
+                      <td>
+                        <select
+                          value={o.status}
+                          onChange={(e) => setStatus(o.id, e.target.value as Order['status'])}
+                          style={{ padding: '6px 8px', borderRadius: 6, border: '1px solid var(--line)' }}
+                        >
+                          <option>New</option>
+                          <option>Processing</option>
+                          <option>Delivered</option>
+                        </select>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </div>
         )}
 
         {tab === 'products' && (
           <div className="admin-card">
             <h2>Products &amp; stock</h2>
-            <table className="admin-table">
-              <thead>
-                <tr>
-                  <th>Product</th>
-                  <th>Category</th>
-                  <th>Price</th>
-                  <th>Stock</th>
-                </tr>
-              </thead>
-              <tbody>
-                {PRODUCTS.map((p) => (
-                  <tr key={p.id}>
-                    <td>{p.name}</td>
-                    <td>{p.category}</td>
-                    <td>{p.price !== null ? fmt(p.price) : 'Price on enquiry'}</td>
-                    <td>
-                      <input
-                        type="number"
-                        min={0}
-                        value={stock[p.id] ?? p.stock}
-                        onChange={(e) => setStockVal(p.id, parseInt(e.target.value || '0', 10))}
-                        style={{ width: 80, padding: '6px 8px', borderRadius: 6, border: '1px solid var(--line)' }}
-                      />
-                    </td>
+            <div className="admin-table-wrap">
+              <table className="admin-table">
+                <thead>
+                  <tr>
+                    <th>Product</th>
+                    <th>Category</th>
+                    <th>Price</th>
+                    <th>Stock</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody>
+                  {PRODUCTS.map((p) => (
+                    <tr key={p.id}>
+                      <td>{p.name}</td>
+                      <td>{p.category}</td>
+                      <td>{p.price !== null ? fmt(p.price) : 'Price on enquiry'}</td>
+                      <td>
+                        <input
+                          type="number"
+                          min={0}
+                          value={stock[p.id] ?? p.stock}
+                          onChange={(e) => setStockVal(p.id, parseInt(e.target.value || '0', 10))}
+                          style={{ width: 80, padding: '6px 8px', borderRadius: 6, border: '1px solid var(--line)' }}
+                        />
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
             <p className="muted small" style={{ marginTop: 12 }}>
               Stock edits save in this browser and show on the shop. Prices are
               edited in the code (lib/data.ts) — confirm real prices with
@@ -312,29 +324,150 @@ export default function AdminPage() {
             {enquiries.length === 0 ? (
               <p className="muted">No enquiries yet.</p>
             ) : (
-              <table className="admin-table">
-                <thead>
-                  <tr>
-                    <th>Date</th>
-                    <th>Name</th>
-                    <th>Phone</th>
-                    <th>Message</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {enquiries.map((e) => (
-                    <tr key={e.id}>
-                      <td>{e.date}</td>
-                      <td>{e.name}</td>
-                      <td>{e.phone}</td>
-                      <td>{e.message}</td>
+              <div className="admin-table-wrap">
+                <table className="admin-table">
+                  <thead>
+                    <tr>
+                      <th>Date</th>
+                      <th>Name</th>
+                      <th>Phone</th>
+                      <th>Message</th>
                     </tr>
-                  ))}
-                </tbody>
-              </table>
+                  </thead>
+                  <tbody>
+                    {enquiries.map((e) => (
+                      <tr key={e.id}>
+                        <td>{e.date}</td>
+                        <td>{e.name}</td>
+                        <td>{e.phone}</td>
+                        <td>{e.message}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
             )}
           </div>
         )}
+        {tab === 'settings' && (
+          <>
+            <div className="admin-card">
+              <h2>Store details</h2>
+              <dl className="settings-list">
+                <div>
+                  <dt>Store name</dt>
+                  <dd>VivaChek Ghana</dd>
+                </div>
+                <div>
+                  <dt>Currency</dt>
+                  <dd>Ghana cedi (GH₵)</dd>
+                </div>
+                <div>
+                  <dt>Delivery</dt>
+                  <dd>Nationwide across Ghana</dd>
+                </div>
+                <div>
+                  <dt>Payment methods</dt>
+                  <dd>MTN Mobile Money, Telecel Cash, Card, Cash on delivery</dd>
+                </div>
+              </dl>
+              <p className="muted small" style={{ marginTop: 12 }}>
+                Demo admin — store settings are shown for the demo. In the live
+                store these would be editable here.
+              </p>
+            </div>
+            <div className="admin-card">
+              <h2>Demo data</h2>
+              <p className="muted" style={{ fontSize: 14 }}>
+                Orders, enquiries and stock in this demo are sample data saved
+                in this browser only. Resetting restores the original sample
+                data.
+              </p>
+              <button
+                className="btn btn-outline btn-sm"
+                onClick={() => {
+                  ['vc-cart', 'vc-orders', 'vc-enquiries', 'vc-stock'].forEach((k) =>
+                    localStorage.removeItem(k),
+                  );
+                  window.location.reload();
+                }}
+              >
+                Reset demo data
+              </button>
+            </div>
+          </>
+        )}
+      </div>
+
+      {/* Mobile bottom tab bar (≤820px) + More sheet — desktop keeps the sidebar. */}
+      <nav className="admin-tabsbar" aria-label="Admin sections">
+        {MOBILE_TABS.map((id) => {
+          const t = TABS.find((x) => x.id === id)!;
+          return (
+            <button
+              key={t.id}
+              type="button"
+              className={tab === t.id ? 'on' : ''}
+              aria-current={tab === t.id ? 'page' : undefined}
+              onClick={() => setTab(t.id)}
+            >
+              <span className="tab-ic" aria-hidden="true">
+                {t.icon}
+              </span>
+              {t.label}
+            </button>
+          );
+        })}
+        <button
+          type="button"
+          className={tab === 'settings' ? 'on' : ''}
+          aria-expanded={moreOpen}
+          onClick={() => setMoreOpen((v) => !v)}
+        >
+          <span className="tab-ic" aria-hidden="true">
+            •••
+          </span>
+          More
+        </button>
+      </nav>
+      {moreOpen && <div className="admin-more-backdrop" onClick={() => setMoreOpen(false)} aria-hidden="true" />}
+      <div className={`admin-more-sheet${moreOpen ? ' open' : ''}`} role="dialog" aria-label="More admin sections">
+        <div className="admin-more-handle" />
+        <p className="admin-more-title">More</p>
+        <button
+          type="button"
+          onClick={() => {
+            setTab('products');
+            setMoreOpen(false);
+          }}
+        >
+          <span aria-hidden="true">▧</span> Inventory
+        </button>
+        <button
+          type="button"
+          onClick={() => {
+            setTab('settings');
+            setMoreOpen(false);
+          }}
+        >
+          <span aria-hidden="true">⚙</span> Settings
+        </button>
+        <Link href="/" onClick={() => setMoreOpen(false)}>
+          <span aria-hidden="true">↗</span> View live site
+        </Link>
+        <button
+          type="button"
+          onClick={() => {
+            localStorage.removeItem(SESSION_KEY);
+            setAuthed(false);
+            setMoreOpen(false);
+          }}
+        >
+          <span aria-hidden="true">⎋</span> Sign out
+        </button>
+        <button type="button" className="admin-more-close" onClick={() => setMoreOpen(false)}>
+          Close
+        </button>
       </div>
     </div>
   );

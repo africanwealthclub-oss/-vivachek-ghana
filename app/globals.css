@@ -259,3 +259,73 @@
   .admin-rail a.rail-item .rail-label{display:inline}
   .rail-foot{display:block;margin-top:14px;padding:12px 12px 0;border-top:1px solid rgba(255,255,255,.14);color:rgba(255,255,255,.55);font-size:11px;font-weight:600}
 }
+
+/* ---------- mobile header menu + public mobile tidy ---------- */
+.nav-right{display:flex;align-items:center;gap:10px}
+.nav-toggle{display:none}
+.cart-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:#fff}
+.cart-table{border:0;border-radius:0;min-width:560px}
+.admin-table-wrap{overflow-x:auto}
+.admin-tabsbar,.admin-more-sheet,.admin-more-backdrop{display:none}
+.settings-list{margin:0}
+.settings-list>div{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.settings-list>div:last-child{border-bottom:0}
+.settings-list dt{color:var(--muted);font-weight:600}
+.settings-list dd{margin:0;font-weight:700;text-align:right}
+.steps-5{grid-template-columns:repeat(5,1fr)}
+
+@media (max-width:900px){
+  .two-col{grid-template-columns:1fr}
+  .steps-5{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:820px){
+  .nav-wrap{height:64px}
+  .brand-name{display:none}
+  .brand img{height:32px}
+  .nav-cart{padding:8px 12px}
+  .nav-toggle{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);font-size:20px;cursor:pointer}
+  .primary-nav{display:none}
+  .primary-nav.open{display:flex;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 18px 30px rgba(46,46,46,.12);padding:6px 5% 14px}
+  .primary-nav.open>a{padding:13px 0;border-bottom:1px solid var(--line);font-size:15px}
+  .primary-nav.open>a:last-child{border-bottom:0}
+  .compare-table th,.compare-table td{padding:10px 8px}
+  .compare-table thead th:first-child,.compare-table tbody th{position:sticky;left:0;z-index:1}
+  .compare-table thead th:first-child{background:var(--green-soft)}
+  .compare-table tbody th{background:#fff}
+  /* ---------- mobile admin ---------- */
+  .admin-rail{display:none}
+  .admin-main{padding:16px 16px 96px}
+  .admin-tabsbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:60;height:calc(60px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);background:#fff;border-top:1px solid var(--line)}
+  .admin-tabsbar button{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:0;background:none;color:var(--muted);font-size:10px;font-weight:700;cursor:pointer}
+  .admin-tabsbar button.on{color:var(--green-dark)}
+  .admin-tabsbar .tab-ic{font-size:20px;line-height:1}
+  .admin-more-backdrop{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.45)}
+  .admin-more-sheet{display:block;position:fixed;left:0;right:0;bottom:0;z-index:80;max-height:75dvh;overflow-y:auto;padding:10px 16px calc(20px + env(safe-area-inset-bottom));border-radius:18px 18px 0 0;background:#fff;transform:translateY(105%);transition:transform .25s;box-shadow:0 -8px 40px rgba(0,0,0,.2)}
+  .admin-more-sheet.open{transform:translateY(0)}
+  .admin-more-handle{width:40px;height:4px;margin:2px auto 10px;border-radius:2px;background:var(--line)}
+  .admin-more-title{margin:0 0 6px;font:700 15px var(--display)}
+  .admin-more-sheet a,.admin-more-sheet button{display:flex;align-items:center;gap:14px;width:100%;padding:13px 6px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font-size:13px;font-weight:600;text-align:left;cursor:pointer}
+  .admin-more-sheet a span,.admin-more-sheet button span{font-size:18px}
+  .admin-more-close{justify-content:center !important;color:var(--muted) !important;border-bottom:0 !important}
+}
+@media (max-width:600px){
+  .section{padding:40px 0}
+  .page-head{padding:28px 0 8px}
+  .page-head h1{font-size:28px}
+  .hero-cta{flex-direction:column}
+  .hero-cta .btn{width:100%}
+  .trust-strip{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
+  .steps-5{grid-template-columns:1fr}
+  .detail-info h1{font-size:26px}
+  .footer-bottom{flex-wrap:wrap}
+  .cart-table th,.cart-table td{padding:10px 12px;font-size:13px}
+  .admin-head h1{font-size:20px}
+  .admin-card{padding:14px}
+  .admin-table{font-size:12px}
+  .admin-table th,.admin-table td{padding:8px 6px}
+  .hide-sm{display:none}
+  .stat{padding:12px}
+  .stat .v{font-size:20px}
+  .login-card{padding:24px 20px}
+}

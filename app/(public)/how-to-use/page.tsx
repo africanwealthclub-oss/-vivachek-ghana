@@ -41,7 +41,7 @@ export default function HowToUse() {
         </p>
       </div>
       <section className="section" style={{ paddingTop: 24 }}>
-        <div className="steps" style={{ gridTemplateColumns: 'repeat(5,1fr)' }}>
+        <div className="steps steps-5">
           {STEPS.map((s) => (
             <div className="card step" key={s.n}>
               <span className="n">{s.n}</span>
